@@ -1,0 +1,78 @@
+﻿@page
+@model PortfolioFinal.Pages.ProjectAModel
+@{
+}
+<style>
+    .centered-form-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 70vh;
+    }
+
+    .neat-form {
+        background: #fff;
+        padding: 2rem 2.5rem;
+        border-radius: 8px;
+        box-shadow: 0 2px 16px rgba(0,0,0,0.08);
+        width: 100%;
+        max-width: 400px;
+    }
+
+        .neat-form input[type="text"],
+        .neat-form textarea,
+        .neat-form input[type="file"] {
+            width: 100%;
+            margin-bottom: 1rem;
+            padding: 0.5rem;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 1rem;
+            box-sizing: border-box;
+        }
+
+        .neat-form textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .neat-form button[type="submit"] {
+            width: 100%;
+            padding: 0.75rem;
+            background: #007bff;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+            .neat-form button[type="submit"]:hover {
+                background: #0056b3;
+            }
+</style>
+
+<div class="centered-form-container">
+    <form method="post" enctype="multipart/form-data" class="neat-form">
+        <input type="text" asp-for="@Model.PJ.name" placeholder="Name" />
+        <input type="text" asp-for="@Model.PJ.Category" placeholder="Category" />
+        <input type="text" asp-for="@Model.PJ.GitLink" placeholder="AddGitLink" />
+        <textarea asp-for="@Model.PJ.Description" placeholder="Enter Description here"></textarea>
+        <input type="file" asp-for="@Model.UploadedImage" style="flex:1;" />
+        <input type="file" asp-for="@Model.UploadedImage2" />
+
+        <div style="display: flex; gap: 1rem;">
+            <button type="submit" style="flex:1; background: #28a745;" asp-page-handler="Add">Add</button>
+
+        </div>
+    </form>
+</div>
+
+<div class="centered-form-container">
+    <form method="post" class="neat-form">
+        <input type="text" asp-for="@Model.PJ.Id" placeholder="Enter Id" />
+        <button type="submit" class="btn" style="flex:1; background: #007bff;" asp-page-handler="Update">Update</button>
+        <button type="submit" class="btn" style="flex:1; background: #ff0000;" asp-page-handler="Delete">Delete</button>
+    </form>
+</div>

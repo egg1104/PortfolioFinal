@@ -1,0 +1,138 @@
+/*Start of navbar*/
+
+nav {
+    
+}
+
+#profileImg {
+    margin-top: 150px;
+    border: none;
+}
+
+.IC {
+    height: 25px;
+}
+
+    .IC:hover {
+        background-color: hsla(0, 0%, 98%, 0.35);
+    }
+
+#pro1 {
+    border: solid 2px whitesmoke;
+    padding: 20px;
+    Border-radius: 25px
+}
+
+.gitP {
+    height: 50px;
+}
+
+#contact {
+    margin-top: 25px;
+}
+
+#BorderC {
+    text-align: center;
+    border: solid 2px whitesmoke;
+    padding: 25px;
+    border-radius: 25px;
+    margin-top: 150px;
+    margin-bottom: 50px
+}
+
+.formbox {
+    border-radius: 20px;
+    padding: 7px;
+    margin-bottom: 6px;
+}
+
+#name {
+    border-radius: 50px;
+}
+
+#submit {
+    border-radius: 25px;
+    background-color: thistle;
+}
+/*Navbar End*/
+/*Profile image start*/
+#ProfileImgSize {
+    height: 300px;
+    max-width: 20vw;
+    width: 100%;
+    object-fit: cover;
+}
+/*Profile Image End*/
+/*About Me on Index page Start*/
+#boutMePage {
+    border: solid 2px white;
+    border-radius: 25px;
+    margin-top: 100px;
+}
+
+/*Project Start*/
+#ProCardImage {
+    height: 500px;
+    width: 75%
+}
+
+    #ProCardImage:hover {
+        color: #424242;
+        -webkit-transition: all .3s ease-in;
+        -moz-transition: all .3s ease-in;
+        
+        -o-transition: all .3s ease-in;
+        transition: all .3s ease-in;
+        opacity: 1;
+        transform: scale(1.5);
+        -ms-transform: scale(1.15); /* IE 9 */
+        -webkit-transform: scale(1.15); /* Safari and Chrome */
+    }
+/*Project End*/
+/*Start of Footer*/
+
+footer {
+}
+/*End of Footer*/
+
+
+/*Style For screens 750px*/
+
+/*Style For screens 500px to 750px*/
+@media only screen and (min-width: 700px) and (max-width: 1000px) {
+
+    #ProfileImgSize {
+        height: 150px;
+    }
+
+
+    /* Keep your existing IC class */
+    .IC {
+        height: 30px;
+        width: 30px;
+    }
+}
+
+
+/*Styles for screens 500px and less*/
+@media only screen and (min-width:100px) and (max-width: 699px) {
+    #ProfileImgSize {
+        height: 100px;
+    }
+
+    #profileImg {
+        margin-top: 25px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+
+    .FontSize {
+        font-size: small;
+    }
+
+  ul{
+      text-align:center;
+  }
+}

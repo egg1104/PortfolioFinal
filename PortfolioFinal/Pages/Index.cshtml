@@ -1,0 +1,157 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home page";
+    Layout = "_Layout";
+}
+
+@* Pseudocode:
+   - Add helper to detect image MIME type from magic numbers.
+   - In the foreach:
+     - Build base64 only when byte[] not null/empty.
+     - Determine correct content type using helper.
+     - Build data URI.
+     - Render <img> only when data URI exists.
+     - Remove duplicate/non-unique id attributes to avoid conflicts.
+*@
+
+@functions {
+    private static string GetImageMimeType(byte[] data)
+    {
+        if (data == null || data.Length < 4) return "image/png";
+        // PNG
+        if (data.Length >= 8 &&
+            data[0] == 0x89 && data[1] == 0x50 && data[2] == 0x4E && data[3] == 0x47 &&
+            data[4] == 0x0D && data[5] == 0x0A && data[6] == 0x1A && data[7] == 0x0A)
+            return "image/png";
+        // JPEG
+        if (data[0] == 0xFF && data[1] == 0xD8 && data[2] == 0xFF)
+            return "image/jpeg";
+        // GIF
+        if (data[0] == 0x47 && data[1] == 0x49 && data[2] == 0x46 && data[3] == 0x38)
+            return "image/gif";
+        // WEBP (RIFF....WEBP)
+        if (data.Length >= 12 &&
+            data[0] == 0x52 && data[1] == 0x49 && data[2] == 0x46 && data[3] == 0x46 &&
+            data[8] == 0x57 && data[9] == 0x45 && data[10] == 0x42 && data[11] == 0x50)
+            return "image/webp";
+        // BMP
+        if (data[0] == 0x42 && data[1] == 0x4D)
+            return "image/bmp";
+        return "application/octet-stream";
+    }
+}
+
+<!--start of about me-->
+
+<div class="container-lg" id="boutMePage">
+    <div class="row">
+        <h1 class="text-white-50 text-center mt-md-5">About Me</h1>
+        <p class="text-white-50 pb-5">
+            Hello my name is Cadyn I just wanted to thank you for taking a look at my portfolio.
+            Little background on me I was born and raised in Utah on a little farm in warren.
+            I’ve got a beautiful wife and daughter that help motivate me to grow and be the best I can be in all faucet of my life.
+            I love anything to do with health and fitness.
+            I love to teach people skills I’ve learned. Also, Huge Fan of comedy I thinks it’s healthy to have a good laugh. Now
+            I began my Journey of Software engineering in 2021. I’ve always had a fascination with designing and building things.
+            This led me to building Cars for fun and various HVAC Maintenance Tech Positions for work.
+            I climbed the ranks became the best I could be. But there still was something missing,
+            Coding filled this gap for me ever since I’ve started, I’ve just wanted to learn more and more.
+            I’ve read thousand of pages over and over to retain the data. I’ve created flash cards that I study through my lunches
+            and breaks and all my down time. Now I don’t want to make this too long so ill end it here.
+            Thank you again for taking time to read this I'm really excited to meet and talk with future employers and even make friends.
+        </p>
+        <div class="text-center pb-5">
+            <a type="button" id="AboutMeBtn" class="btn btn-light" asp-page="/Contact">Contact</a>
+        </div>
+    </div>
+</div>
+<!--End of about me-->
+<div id="Projects"></div>
+<br />
+<!--Start Of Project-->
+<div class="container">
+    <h1 class="text-center m-5 text-white-50">Portfolio</h1>
+    <div class="d-flex flex-column align-items-center">
+        @foreach (var project in Model.Project)
+        {
+            var image1Bytes = project.Image;
+            var image2Bytes = project.Image2;
+
+            var img1Src = (image1Bytes != null && image1Bytes.Length > 0)
+                ? $"data:{GetImageMimeType(image1Bytes)};base64,{Convert.ToBase64String(image1Bytes)}"
+                : null;
+
+            var img2Src = (image2Bytes != null && image2Bytes.Length > 0)
+                ? $"data:{GetImageMimeType(image2Bytes)};base64,{Convert.ToBase64String(image2Bytes)}"
+                : null;
+
+                <h5 class="text-white-50 text-center mt-5 ">@project.name @project.Id</h5>
+                <div class="container mt-2" style="border: 2px solid #fff; border-radius: 16px;">
+                    <div class="row g-3 justify-content-center mt-5">
+                    
+                            
+                                <img src="@img1Src"
+                                     alt="Project image 1 for @project.name"
+                                     class="img-fluid rounded pop-img"
+                                     style="cursor:pointer; max-height:400px; object-fit:contain;"
+                                     loading="lazy" />
+                            
+                        
+                       
+                        
+                            
+                                <img src="@img2Src"
+                                     alt="Project image 2 for @project.name"
+                                     class="img-fluid rounded pop-img"
+                                     style="cursor:pointer; max-height:400px; object-fit:contain;"
+                                     loading="lazy" />
+                            
+                        
+                    </div>
+
+                <p class="text-white-50 text-center mt-2" id="ProCardDescription">@project.Description</p>
+                <div class="d-flex justify-content-center">
+                    <a href="@project.GitLink" class="btn btn-primary mt-5 mb-2">Source Code</a>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<!-- Image Popup Modal -->
+<div id="imgModal" class="modal" tabindex="-1" style="display:none; position:fixed; z-index:1050; left:0; top:0; width:100%; height:100%; overflow:auto; background-color:rgba(0,0,0,0.8);">
+    <span id="closeModal" style="position:absolute;top:20px;right:35px;color:#fff;font-size:40px;font-weight:bold;cursor:pointer;">&times;</span>
+    <img id="modalImg" style="margin:auto;display:block;max-width:80vw;max-height:80vh;box-shadow:0 0 20px #fff;border-radius:16px; margin-top:40px;" />
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var modal = document.getElementById('imgModal');
+            var modalImg = document.getElementById('modalImg');
+            var closeModal = document.getElementById('closeModal');
+            var imgs = document.querySelectorAll('.pop-img');
+
+            imgs.forEach(function (img) {
+                img.onclick = function () {
+                    modal.style.display = "block";
+                    modalImg.src = this.src;
+                }
+            });
+
+            closeModal.onclick = function () {
+                modal.style.display = "none";
+                modalImg.src = "";
+            };
+
+            modal.onclick = function (e) {
+                if (e.target === modal) {
+                    modal.style.display = "none";
+                    modalImg.src = "";
+                }
+            };
+        });
+    </script>
+}
+<!--End Of Project-->
